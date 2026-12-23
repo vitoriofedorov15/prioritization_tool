@@ -1,7 +1,7 @@
-import pandas as pd
+from prioritization_tool.logic.csv_input import read_csv
 from collections import defaultdict, Counter
 
-# Матрица Кано: пары функционального и дисфункционального ответа → категория
+# Kano matrix: functional and dysfunctional response pairs → category
 KANO_MATRIX = {
     ("Attractive", "Must-be"): "One-dimensional",
     ("Attractive", "Indifferent"): "Attractive",
@@ -18,7 +18,7 @@ KANO_MATRIX = {
     ("Reverse", "Reverse"): "Reverse",
 }
 
-# Весовая значимость категорий для подсчета итогового score
+# Category weights for the final score
 CATEGORY_WEIGHTS = {
     "Must-be": 1.0,
     "One-dimensional": 0.8,
@@ -29,18 +29,18 @@ CATEGORY_WEIGHTS = {
 }
 
 def process_kano_csv(filepath):
-    df = pd.read_csv(filepath)
-    required_cols = {"Альтернатива", "Стейкхолдер", "Функциональный", "Дисфункциональный", "Вес"}
+    df = read_csv(filepath)
+    required_cols = {"Alternative", "Stakeholder", "Functional", "Dysfunctional", "Weight"}
     if not required_cols.issubset(df.columns):
-        raise ValueError("CSV должен содержать колонки: Альтернатива, Стейкхолдер, Функциональный, Дисфункциональный, Вес")
+        raise ValueError("CSV must contain the columns: Alternative, Stakeholder, Functional, Dysfunctional, Weight")
 
     results = defaultdict(list)
 
     for _, row in df.iterrows():
-        alt = row["Альтернатива"]
-        f = str(row["Функциональный"]).strip()
-        d = str(row["Дисфункциональный"]).strip()
-        weight = float(row["Вес"])
+        alt = row["Alternative"]
+        f = str(row["Functional"]).strip()
+        d = str(row["Dysfunctional"]).strip()
+        weight = float(row["Weight"])
 
         category = KANO_MATRIX.get((f, d), "Questionable")
         results[alt].append((category, weight))
@@ -59,7 +59,7 @@ def process_kano_csv(filepath):
         final[alt] = {
             "distribution": distribution,
             "score": score,
-            "comment": f"Итоговая значимость по шкале Кано: {score}%"
+            "comment": f"Kano score: {score}%"
         }
 
     return final

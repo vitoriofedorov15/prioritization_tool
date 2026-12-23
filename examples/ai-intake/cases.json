@@ -1,0 +1,52 @@
+[
+  {"split":"dev","topic":"status","messages":[
+    ["P01","Product","I keep getting questions after sign-up. Let applicants see the current verification status in the app.","Show verification status","Applicants can see the current verification status in the app."],
+    ["O01","Operations","Can we let customers track the progress of their ID review from the app instead of calling us?","Track ID review","Customers can track their identity review progress in the app."],
+    ["R01","Risk","Do not reveal internal fraud flags on the verification status screen.","Hide fraud flags","The verification status screen must hide internal fraud flags.","constraint"]
+  ]},
+  {"split":"dev","topic":"photos","messages":[
+    ["O02","Operations","Reject blurry passport photos before upload so we get fewer resubmissions.","Reject blurry photos","Block uploads of blurry passport photos."],
+    ["R02","Risk","Stop applicants from submitting an out-of-focus passport image.","Check passport clarity","Prevent submission of out-of-focus passport images."],
+    ["P02","Product","Allow blurry passport photos to be uploaded for manual review.","Allow blurry uploads","Allow applicants to upload blurry passport photos for manual review."]
+  ]},
+  {"split":"dev","topic":"topup","messages":[
+    ["P03","Product","Please let me retry a failed top-up from the receipt.","Retry a failed top-up","Let users retry a failed top-up from its receipt."],
+    ["O03","Operations","Could the transaction receipt offer another attempt if adding funds failed?","Repeat funding attempt","Offer a new attempt to add funds from the receipt when the transaction fails."],
+    ["R03","Risk","The failed top-up receipt should show the reason for the failure.","Explain top-up failure","Display the cause of a failed top-up on the receipt."]
+  ]},
+  {"split":"dev","topic":"addresses","messages":[
+    ["P04","Product","Suggest street names as I type my home address.","Suggest streets","Suggest street names as the applicant types a home address."],
+    ["O04","Operations","For residential addresses, autocomplete the street field while the user is typing.","Autocomplete streets","Autocomplete the street in the residential address form during typing."],
+    ["R04","Risk","Check that the postcode matches the city in each home address.","Check postcode","Validate the postcode against the city in each home address."]
+  ]},
+  {"split":"dev","topic":"queue","messages":[
+    ["R05","Risk","Put the oldest sanctions alerts at the top of the queue.","Order sanctions alerts","Sort sanctions alerts with the oldest first."],
+    ["O05","Operations","Put the oldest sanctions alerts at the top of the queue.","Order sanctions alerts","Sort sanctions alerts with the oldest first."],
+    ["P05","Product","Show the age of each sanctions alert in hours.","Show alert age","Display each sanctions alert's age in hours."]
+  ]},
+  {"split":"test","topic":"drafts","messages":[
+    ["P06","Product","If I close the app, I want to resume my unfinished application where I left off when I reopen it.","Resume application","Allow users to resume unfinished applications after reopening the app."],
+    ["O06","Operations","After relaunch, let customers continue onboarding from their last completed step.","Continue onboarding","On relaunch, customers can continue registration from their previous step."],
+    ["R06","Risk","Purge unfinished applications after 30 days of inactivity.","Expire drafts","Delete unfinished applications after 30 inactive days.","constraint"]
+  ]},
+  {"split":"test","topic":"transfers","messages":[
+    ["R07","Risk","Please block duplicate transfers with the same request ID.","Prevent duplicate transfers","Block a repeated transfer with the same request ID."],
+    ["O07","Operations","If a payment instruction arrives twice with one identifier, execute it only once.","Process a payment once","Execute a payment only once per instruction identifier."],
+    ["P07","Product","Notify the payer when a duplicate transfer has been blocked.","Notify about duplicates","Inform the payer when the system blocks a duplicate transfer."]
+  ]},
+  {"split":"test","topic":"language","messages":[
+    ["O08","Operations","Send German-language support tickets to German-speaking agents.","Route German tickets","Route German support tickets to German-speaking agents."],
+    ["P08","Product","Assign help requests written in German to staff who speak that language.","Assign by language","Assign customer requests in German to staff fluent in German."],
+    ["R08","Risk","Log every reassignment of a German-language ticket for audit.","Log ticket changes","Record all reassignments of German support tickets for audit."]
+  ]},
+  {"split":"test","topic":"codes","messages":[
+    ["R09","Risk","Make each SMS login code expire after five minutes.","Expire SMS codes","SMS login codes must expire after five minutes.","constraint"],
+    ["P09","Product","A sign-in PIN sent by text should only work for 300 seconds.","Limit PIN validity","Texted sign-in PINs must become invalid after 300 seconds.","constraint"],
+    ["O09","Operations","Give callers more time. Keep SMS login codes valid for ten minutes.","Extend code lifetime","Keep SMS login codes valid for ten minutes.","constraint"]
+  ]},
+  {"split":"test","topic":"statements","messages":[
+    ["P10","Product","I need to download my monthly account statement as a PDF.","Download statements","Enable monthly account statement downloads in PDF format."],
+    ["O10","Operations","Let customers save a PDF copy of each month's bank statement to their device.","Save monthly PDFs","Customers can save monthly bank statements as PDF files locally."],
+    ["R10","Risk","Mask the account number on downloaded PDF statements except for the last four digits.","Mask account numbers","Show only the final four account digits on downloaded PDF statements.","constraint"]
+  ]}
+]

@@ -1,0 +1,107 @@
+{
+  "format": "intake-extraction-v1",
+  "feedback": [
+    {
+      "source_id": "P01",
+      "stakeholder_role": "Product",
+      "text": "Let customers view their current identity verification status in the app."
+    },
+    {
+      "source_id": "O01",
+      "stakeholder_role": "Operations",
+      "text": "Let customers track ID review progress in the app and check the current status of their identity verification in the app."
+    },
+    {
+      "source_id": "O02",
+      "stakeholder_role": "Operations",
+      "text": "Let customers check their verification status in the app and send them a push notification when their ID review is complete."
+    },
+    {
+      "source_id": "R01",
+      "stakeholder_role": "Risk",
+      "text": "Do not show customers internal fraud flags on the verification status screen."
+    },
+    {
+      "source_id": "P02",
+      "stakeholder_role": "Product",
+      "text": "Show customers internal fraud flags on the verification status screen."
+    }
+  ],
+  "batches": [
+    {
+      "requirements": [
+        {
+          "source_id": "P01",
+          "title": "View verification status",
+          "description": "Allow customers to view their current identity verification status in the app.",
+          "type": "functional",
+          "evidence_quote": "Let customers view their current identity verification status in the app.",
+          "needs_review": false,
+          "requirement_id": "R-1132b85ce143",
+          "stakeholder_role": "Product"
+        },
+        {
+          "source_id": "O01",
+          "title": "Track ID review progress",
+          "description": "Allow customers to track ID review progress in the app.",
+          "type": "functional",
+          "evidence_quote": "Let customers track ID review progress in the app",
+          "needs_review": false,
+          "requirement_id": "R-6c639b9a7c56",
+          "stakeholder_role": "Operations"
+        },
+        {
+          "source_id": "O01",
+          "title": "Check current status",
+          "description": "Allow customers to check the current status of their identity verification in the app.",
+          "type": "functional",
+          "evidence_quote": "check the current status of their identity verification in the app.",
+          "needs_review": false,
+          "requirement_id": "R-17d11d19b1bf",
+          "stakeholder_role": "Operations"
+        },
+        {
+          "source_id": "O02",
+          "title": "Check verification status",
+          "description": "Allow customers to check their verification status in the app.",
+          "type": "functional",
+          "evidence_quote": "Let customers check their verification status in the app",
+          "needs_review": false,
+          "requirement_id": "R-cac95f3ed76a",
+          "stakeholder_role": "Operations"
+        },
+        {
+          "source_id": "O02",
+          "title": "Push notification for ID review completion",
+          "description": "Send customers a push notification when their ID review is complete.",
+          "type": "functional",
+          "evidence_quote": "send them a push notification when their ID review is complete.",
+          "needs_review": false,
+          "requirement_id": "R-ba9c6358f3cd",
+          "stakeholder_role": "Operations"
+        },
+        {
+          "source_id": "R01",
+          "title": "Hide internal fraud flags",
+          "description": "Do not show customers internal fraud flags on the verification status screen.",
+          "type": "functional",
+          "evidence_quote": "Do not show customers internal fraud flags on the verification status screen.",
+          "needs_review": true,
+          "requirement_id": "R-40dc479d00b0",
+          "stakeholder_role": "Risk"
+        },
+        {
+          "source_id": "P02",
+          "title": "Show internal fraud flags",
+          "description": "Show customers internal fraud flags on the verification status screen.",
+          "type": "functional",
+          "evidence_quote": "Show customers internal fraud flags on the verification status screen.",
+          "needs_review": true,
+          "requirement_id": "R-5db4b9fba547",
+          "stakeholder_role": "Product"
+        }
+      ],
+      "model": "gemini-3.5-flash-lite"
+    }
+  ]
+}

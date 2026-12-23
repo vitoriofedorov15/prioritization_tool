@@ -8,10 +8,10 @@ import unicodedata
 class UnicodePDF(FPDF):
     def __init__(self):
         super().__init__()
-        # Шрифт с поддержкой Unicode (убедитесь, что файлы шрифтов в папке fonts/)
+        # Font supporting Unicode (check, that the fonts are in fonts/)
         self.add_font("DejaVu", "", "fonts/DejaVuSans.ttf", uni=True)
         self.add_font("DejaVu", "B", "fonts/DejaVuSans-Bold.ttf", uni=True)
-        self.set_font("DejaVu", "", 10)  # Уменьшен размер шрифта для безопасности
+        self.set_font("DejaVu", "", 10)  # Reduce font size to fit
 
 
 def generate_bar_chart(results, output_path="output/chart.png"):
@@ -20,8 +20,8 @@ def generate_bar_chart(results, output_path="output/chart.png"):
 
     plt.figure(figsize=(10, 5))
     bars = plt.bar(names, scores)
-    plt.ylabel("Приоритет (%)")
-    plt.title("Результаты приоритизации (MoSCoW)")
+    plt.ylabel("Priority (%)")
+    plt.title("Prioritization results (MoSCoW)")
     plt.xticks(rotation=30, ha='right')
     plt.tight_layout()
 
@@ -53,7 +53,7 @@ def categorize_results(results):
     return high, medium, low
 
 def clean_text(text):
-    """Удаляет проблемные символы"""
+    """Remove unsupported characters"""
     if not text:
         return ""
 
@@ -72,7 +72,7 @@ def clean_text(text):
 
 def write_section(pdf, title, items):
     pdf.set_font("DejaVu", "B", 12)
-    pdf.set_text_color(0, 0, 128)  # Темно-синий
+    pdf.set_text_color(0, 0, 128)  # Navy
     pdf.multi_cell(0, 8, clean_text(title))
     pdf.set_draw_color(180, 180, 180)
     pdf.set_line_width(0.5)
@@ -87,14 +87,14 @@ def write_section(pdf, title, items):
         if not item:
             continue
 
-        # Автоматическая разбивка по абзацам, без агрессивного переноса слов
-        paragraphs = textwrap.wrap(item, width=100)  # мягкий перенос
+        # Automatic paragraph breaks, without aggressive wrapping
+        paragraphs = textwrap.wrap(item, width=100)  # soft wrap
         if not paragraphs:
             continue
 
-        # Первый абзац — с маркером
+        # First paragraph — with a bullet
         pdf.multi_cell(0, 6, f"• {paragraphs[0]}", ln=True)
-        # Остальные — как продолжение (без маркера)
+        # Remaining paragraphs — as a continuation (without a bullet)
         for line in paragraphs[1:]:
             pdf.multi_cell(0, 6, f"  {line}", ln=True)
 
@@ -112,26 +112,26 @@ def generate_pdf(results, filename="output/last_report.pdf"):
     pdf = UnicodePDF()
     pdf.add_page()
 
-    # Заголовок
+    # Heading
     pdf.set_font("DejaVu", "B", 14)
     pdf.set_text_color(0, 0, 0)
-    pdf.multi_cell(0, 10, "Отчет по приоритизации требований (метод MoSCoW)", align='C')
+    pdf.multi_cell(0, 10, "Requirements prioritization report (method MoSCoW)", align='C')
     pdf.ln(10)
 
-    # Диаграмма
+    # Chart
     pdf.set_font("DejaVu", "", 10)
-    pdf.multi_cell(0, 8, "Итоговая диаграмма:")
+    pdf.multi_cell(0, 8, "Summary chart:")
     try:
         pdf.image(chart_path, x=10, y=pdf.get_y(), w=190)
         pdf.ln(100 if len(results) <= 15 else 110)
     except:
-        pdf.multi_cell(0, 8, "[Диаграмма не доступна]", ln=True)
+        pdf.multi_cell(0, 8, "[Chart unavailable]", ln=True)
         pdf.ln(10)
 
-    # Секции с приоритетами
-    write_section(pdf, "🔺 Высокий приоритет (реализовать в первую очередь):", high)
-    write_section(pdf, "🟡 Средний приоритет (реализовать при наличии ресурсов):", medium)
-    write_section(pdf, "🔻 Низкий приоритет (может быть отложен):", low)
+    # Priority groups
+    write_section(pdf, "🔺 High priority (implement first):", high)
+    write_section(pdf, "🟡 Medium priority (implement if resources allow):", medium)
+    write_section(pdf, "🔻 Low priority (can be deferred):", low)
 
     os.makedirs(os.path.dirname(filename), exist_ok=True)
     pdf.output(filename)

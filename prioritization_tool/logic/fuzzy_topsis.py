@@ -1,4 +1,4 @@
-import pandas as pd
+from prioritization_tool.logic.csv_input import read_csv
 import numpy as np
 import re
 
@@ -8,16 +8,16 @@ def parse_trapezoid(value):
     if len(numbers) == 1:
         numbers *= 4
     if len(numbers) != 4:
-        raise ValueError(f"Неверное трапециевидное число: {value}")
+        raise ValueError(f"Invalid trapezoidal number: {value}")
     return np.array(numbers)
 
 
 def parse_fuzzy_scale(scale_path):
-    df = pd.read_csv(scale_path)
+    df = read_csv(scale_path)
     scale_dict = {}
     for _, row in df.iterrows():
-        label = row["Оценка эксперта"].strip()
-        trapezoid_str = str(row["Трапециевидное число"])
+        label = row["Expert Rating"].strip()
+        trapezoid_str = str(row["Trapezoidal Number"])
         scale_dict[label] = parse_trapezoid(trapezoid_str)
     return scale_dict
 
@@ -39,26 +39,26 @@ def fuzzy_distance(a, b):
 
 def interpret_score(score):
     if score >= 0.7:
-        return "Высокий приоритет"
+        return "High priority"
     elif score >= 0.4:
-        return "Средний приоритет"
+        return "Medium priority"
     else:
-        return "Низкий приоритет"
+        return "Low priority"
 
 
 def calculate_fuzzy_topsis(input_path: str, scale_path: str) -> dict:
-    df = pd.read_csv(input_path)
+    df = read_csv(input_path)
     scale = parse_fuzzy_scale(scale_path)
 
     fuzzy_matrix = []
     alt_names = []
     for _, row in df.iterrows():
-        alt_names.append(row["Альтернатива"])
+        alt_names.append(row["Alternative"])
         alt_values = []
         for col in df.columns[1:]:
             key = str(row[col]).strip()
             if key not in scale:
-                raise ValueError(f"Недопустимое значение '{key}' в столбце '{col}'")
+                raise ValueError(f"Invalid value '{key}' in column '{col}'")
             alt_values.append(scale[key])
         fuzzy_matrix.append(alt_values)
 

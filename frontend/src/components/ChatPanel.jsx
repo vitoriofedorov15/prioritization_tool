@@ -6,11 +6,11 @@ function Message({ msg }) {
   return (
     <div className={`flex gap-2 ${isUser ? 'flex-row-reverse' : 'flex-row'}`}>
       <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs flex-shrink-0 ${
-        isUser ? 'bg-blue-500 text-white' : 'bg-violet-100 text-violet-700'
+        isUser ? 'bg-blue-500 text-white' : 'bg-blue-100 text-blue-700'
       }`}>
-        {isUser ? 'U' : '🤖'}
+        {isUser ? 'U' : 'AI'}
       </div>
-      <div className={`max-w-[85%] px-3 py-2 rounded-2xl text-sm leading-relaxed ${
+      <div className={`max-w-[85%] whitespace-pre-wrap px-3 py-2 rounded-lg text-sm leading-relaxed break-words min-w-0 ${
         isUser
           ? 'bg-blue-600 text-white rounded-tr-sm'
           : 'bg-white border border-slate-200 text-slate-700 rounded-tl-sm'
@@ -23,7 +23,7 @@ function Message({ msg }) {
 
 export default function ChatPanel({ sessionId, disabled }) {
   const [messages, setMessages] = useState([
-    { role: 'assistant', content: 'Hi! I\'m your AI analyst. Once you run an analysis, I can answer questions about the results, explain priorities, and give actionable recommendations.' }
+    { role: 'assistant', content: 'Ask me about the saved ranking, score differences or stakeholder disagreements. Slider previews stay separate from the chat.' }
   ])
   const [input, setInput] = useState('')
   const [streaming, setStreaming] = useState(false)
@@ -31,7 +31,8 @@ export default function ChatPanel({ sessionId, disabled }) {
   const inputRef = useRef(null)
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+    const list = bottomRef.current?.parentElement
+    if (list) list.scrollTop = list.scrollHeight
   }, [messages])
 
   const send = async () => {
@@ -40,7 +41,7 @@ export default function ChatPanel({ sessionId, disabled }) {
 
     setInput('')
     const userMsg = { role: 'user', content: text }
-    const historyForApi = messages.filter((m) => !m.streaming).map((m) => ({
+    const historyForApi = messages.slice(1).filter((m) => !m.streaming && !m.failed).map((m) => ({
       role: m.role, content: m.content,
     }))
 
@@ -60,11 +61,11 @@ export default function ChatPanel({ sessionId, disabled }) {
             return next
           })
         },
-        () => {
+        (failed) => {
           setMessages((prev) => {
             const next = [...prev]
             const last = next[next.length - 1]
-            if (last?.streaming) next[next.length - 1] = { ...last, streaming: false }
+            if (last?.streaming) next[next.length - 1] = { ...last, streaming: false, failed }
             return next
           })
           setStreaming(false)
@@ -73,7 +74,7 @@ export default function ChatPanel({ sessionId, disabled }) {
     } catch {
       setMessages((prev) => {
         const next = [...prev]
-        next[next.length - 1] = { role: 'assistant', content: 'Connection error. Please try again.', streaming: false }
+        next[next.length - 1] = { role: 'assistant', content: 'Connection error. Please try again.', streaming: false, failed: true }
         return next
       })
       setStreaming(false)
@@ -83,19 +84,18 @@ export default function ChatPanel({ sessionId, disabled }) {
   const SUGGESTIONS = [
     'Which requirement should be implemented first?',
     'Explain the methodology in simple terms',
-    'What changes if we remove a stakeholder?',
+    'How far ahead is the top item?',
     'Which requirements belong in the first sprint?',
   ]
 
   return (
-    <div className="w-[340px] flex-shrink-0 flex flex-col border-l border-slate-200 bg-white">
+    <div className="w-full xl:w-[304px] xl:sticky xl:top-0 h-[540px] xl:h-screen flex-shrink-0 flex flex-col border-l border-slate-200 bg-white">
       {/* Header */}
-      <div className="px-4 py-3 border-b border-slate-100 bg-gradient-to-r from-violet-50 to-white">
+      <div className="px-4 py-3 border-b border-slate-100 bg-slate-50">
         <div className="flex items-center gap-2">
-          <span className="text-lg">🤖</span>
           <div>
             <p className="font-semibold text-slate-800 text-sm">AI Assistant</p>
-            <p className="text-xs text-violet-500">
+            <p className="text-xs text-blue-700">
               {disabled ? 'Waiting for analysis...' : 'Ready'}
             </p>
           </div>
@@ -109,13 +109,13 @@ export default function ChatPanel({ sessionId, disabled }) {
         ))}
         {disabled && messages.length === 1 && (
           <div className="mt-4">
-            <p className="text-xs text-slate-400 mb-2 text-center">Example questions after analysis:</p>
+            <p className="text-xs text-slate-500 mb-2 text-center">Example questions after analysis:</p>
             <div className="flex flex-col gap-1.5">
               {SUGGESTIONS.map((s) => (
                 <button
                   key={s}
                   disabled
-                  className="text-left text-xs px-3 py-2 rounded-lg bg-slate-50 text-slate-400 border border-dashed border-slate-200 cursor-default"
+                  className="text-left text-xs px-3 py-2 rounded-lg bg-slate-50 text-slate-500 border border-dashed border-slate-200 cursor-default"
                 >
                   {s}
                 </button>
@@ -125,13 +125,13 @@ export default function ChatPanel({ sessionId, disabled }) {
         )}
         {!disabled && messages.length === 1 && (
           <div className="mt-2">
-            <p className="text-xs text-slate-400 mb-2 text-center">Try asking:</p>
+            <p className="text-xs text-slate-500 mb-2 text-center">Try asking:</p>
             <div className="flex flex-col gap-1.5">
               {SUGGESTIONS.map((s) => (
                 <button
                   key={s}
                   onClick={() => { setInput(s); inputRef.current?.focus() }}
-                  className="text-left text-xs px-3 py-2 rounded-lg bg-violet-50 text-violet-600 border border-violet-100 hover:bg-violet-100 transition-colors"
+                  className="text-left text-xs px-3 py-2 rounded-lg bg-blue-50 text-blue-600 border border-blue-100 hover:bg-blue-100 transition-colors"
                 >
                   {s}
                 </button>
@@ -153,12 +153,12 @@ export default function ChatPanel({ sessionId, disabled }) {
             onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send() } }}
             placeholder={disabled ? 'Run analysis first...' : 'Ask a question...'}
             disabled={disabled || streaming}
-            className="flex-1 text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:border-violet-400 disabled:bg-slate-50 disabled:text-slate-400"
+            className="flex-1 min-w-0 text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:border-blue-400 disabled:bg-slate-50 disabled:text-slate-500"
           />
           <button
-            onClick={send}
+            aria-label="Send message" onClick={send}
             disabled={!input.trim() || streaming || disabled || !sessionId}
-            className="w-9 h-9 rounded-lg bg-violet-600 hover:bg-violet-700 text-white flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            className="w-9 h-9 rounded-lg bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           >
             {streaming ? (
               <span className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin" />

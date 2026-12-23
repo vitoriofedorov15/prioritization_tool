@@ -1,0 +1,86 @@
+// Page references use the original 63-page PDF. Examples illustrate the web implementation.
+export const methods = [
+  {
+    name: 'MoSCoW', question: 'What has to ship now?',
+    intro: 'Group requests into Must, Should, Could and Won’t for this release.',
+    use: 'Plan a release when teams disagree on urgency.',
+    how: 'Each stakeholder assigns a category or splits a vote between adjacent categories. Their weights set how much each vote counts.',
+    strength: 'Makes the effect of stakeholder influence easy to explain.',
+    limit: 'A high score cannot settle a direct conflict or guarantee the work fits your budget.',
+    complexity: 'Low', inputs: 'Category votes', uncertainty: 'Split votes', roles: 'Role weights', output: 'Relative priority',
+    variants: [{ id:'moscow', label:'Weighted', files:2, page:10,
+      formula:'Vote = 3M + 2S + C + 0W',
+      math:'Average all votes using stakeholder weights. Divide by the highest average and multiply by 100. If all averages are zero the scores are zero.' }],
+  },
+  {
+    name:'TOPSIS', question:'Which option offers the best balance?',
+    intro:'Measure how close each option comes to the best results across several criteria.',
+    use:'Compare options with consistent numerical ratings.',
+    how:'Normalize each column, apply the row weight and find the best and worst value on each axis. A good option sits near the best combination and far from the worst.',
+    strength:'Makes trade-offs between measurable benefits visible.',
+    limit:'Every criterion here treats higher as better. Convert effort to ease of delivery before upload.',
+    complexity:'Medium', inputs:'Numeric scores', uncertainty:'Fixed values', roles:'Row weights', output:'Closeness score',
+    variants:[{id:'topsis',label:'Numeric',files:1,page:19,formula:'C = D⁻ / (D⁺ + D⁻)',
+      math:'D⁺ and D⁻ are Euclidean distances to the best and worst combinations. The app displays 100 × C. Adding an option can move both reference points.'}],
+  },
+  {
+    name:'Kano', question:'What will customers miss?',
+    intro:'Compare reactions to having a feature and to going without it.',
+    use:'Distinguish basic expectations from unexpected benefits.',
+    how:'Pair each person’s responses and look up a category. A missing basic feature can frustrate users, while an unexpected extra can delight them.',
+    strength:'Separates preventing dissatisfaction from creating delight.',
+    limit:'The curves are conceptual. The ranking depends on the survey sample and the category weights.',
+    complexity:'Low', inputs:'Paired responses', uncertainty:'Mixed reactions', roles:'Response weights', output:'Satisfaction category and score',
+    variants:[{id:'kano',label:'Weighted',files:1,page:14,formula:'Score = 100 × Σ(weight × category value) / Σweight',
+      math:'The app assigns 1 to Must-be, 0.8 to One-dimensional, 0.6 to Attractive, 0.3 to Indifferent, 0.1 to Reverse and 0 to Questionable.'}],
+  },
+  {
+    name:'Fuzzy AHP', question:'Which criteria matter most?',
+    intro:'Compare criteria in pairs to turn judgments into relative weights.',
+    use:'Agree on priorities before scoring a backlog.',
+    how:'Break the decision into a goal and criteria. Compare two criteria at a time, allowing a range around each judgment.',
+    strength:'Shows how judgments about criteria drive the decision.',
+    limit:'The number of pairs grows quickly. Type-2 in this tool returns criterion weights only.',
+    complexity:'High',inputs:'Pair comparisons',uncertainty:'Fuzzy ratios',roles:'Expert weights',output:'Weights or weighted priorities',
+    variants:[
+      {id:'fuzzy_ahp_type1',label:'Type-1',files:3,page:41,formula:'Weightᵢ = centroid(gᵢ) / Σ centroid(g)',
+        math:'Take each row’s geometric mean g for the lower, central and upper values. Average those three values and normalize. Combine alternative ratings using the resulting weights.'},
+      {id:'fuzzy_ahp_type2',label:'Type-2',files:1,page:44,formula:'Weightᵢ = meanⱼ(aᵢⱼ / Σₖ aₖⱼ)',
+        math:'Aggregate experts’ lower and upper judgments. Average their representative values to form a reciprocal matrix, normalize each column and average each row.'},
+    ],
+  },
+  {
+    name:'Fuzzy TOPSIS', question:'What if a single score feels too precise?',
+    intro:'Compare options using verbal ratings that carry uncertainty.',
+    use:'Rank ideas when estimates are still approximate.',
+    how:'Map words such as “high” to numerical descriptions. Compare each option with the best and worst available profiles.',
+    strength:'Preserves uncertainty that a single number would hide.',
+    limit:'The chosen conversion scale affects the ranking. The team needs to agree on what each label means.',
+    complexity:'High',inputs:'Ratings and scale',uncertainty:'Ranges or hesitation',roles:'Shared scale',output:'Closeness from 0 to 1',
+    variants:[
+      {id:'fuzzy_topsis',label:'Trapezoidal',files:2,page:26,formula:'d(A,B) = √(Σᵢ(Aᵢ − Bᵢ)² / 4)',
+        math:'Each label has four boundaries. Normalize by the largest upper boundary in each criterion. Combine the distances across criteria and use C = D⁻ / (D⁺ + D⁻).'},
+      {id:'intuitionistic_topsis',label:'Intuitionistic',files:2,page:31,formula:'π = 1 − μ − ν',
+        math:'Support μ, opposition ν and hesitation π form a triple. The best profile maximizes support and minimizes the other two. Use Euclidean distances to compute TOPSIS closeness.'},
+    ],
+  },
+  {
+    name:'Fuzzy Delphi', question:'How certain are our experts?',
+    intro:'Combine a panel’s judgments and inspect the uncertainty behind them.',
+    use:'Identify estimates that need another round of discussion.',
+    how:'Gather independent expert assessments. Examine their uncertainty and revisit unclear assumptions with the panel.',
+    strength:'Flags uncertain assessments before the team commits.',
+    limit:'Confident experts can disagree. The confidence index alone cannot establish consensus or business value.',
+    complexity:'High',inputs:'Expert judgments',uncertainty:'Ranges or hesitation',roles:'Weighted means',output:'Confidence index',
+    variants:[
+      {id:'fuzzy_delphi',label:'Type-2',files:1,page:34,formula:'Confidence = 1 − mean(upper − lower)',
+        math:'The app broadens a verbal rating according to the expert’s confidence. It averages bounds by expert weight, then measures each criterion’s width and averages those widths.'},
+      {id:'intuitionistic_delphi',label:'Intuitionistic',files:1,page:37,formula:'Spread = max(π) − min(π)   ·   Confidence = 1 − mean(π)',
+        math:'Hesitation π is the part left after support and opposition. The app reports the spread per criterion and uses the unweighted mean of all hesitation values for the final index.'},
+    ],
+  },
+]
+
+export const findFamily = id => methods.find(m => m.variants.some(v => v.id === id))
+export const explore = id => '/info?method=' + id + '#explorer'
+export const analyze = id => '/analysis?method=' + id

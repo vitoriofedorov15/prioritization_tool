@@ -5,17 +5,17 @@ CATEGORY_WEIGHTS = {"M": 3, "S": 2, "C": 1, "W": 0}
 
 def calculate_individual_score(score_dict):
     """
-    Вычисляет оценку по формуле: 3M + 2S + 1C + 0W
+    Computes the score using: 3M + 2S + 1C + 0W
     """
     return sum(CATEGORY_WEIGHTS.get(k, 0) * v for k, v in score_dict.items())
 
 
 def calculate(alternatives_data, weights):
     """
-    Основная функция для расчета приоритетов по MoSCoW
+    Calculate priorities using MoSCoW
     """
-    raw_scores = {}  # альтернатива -> взвешенная сумма
-    all_individual = {}  # альтернатива -> [все индивидуальные оценки]
+    raw_scores = {}  # alternative -> weighted sum
+    all_individual = {}  # alternative -> [all individual scores]
 
     max_score = 0.0
 
@@ -54,8 +54,8 @@ def calculate(alternatives_data, weights):
 
 def interpret_priority(score):
     if score >= 80:
-        return "Высокий приоритет — реализовать в первую очередь"
+        return "High priority — implement first"
     elif score >= 50:
-        return "Средний приоритет — желательно реализовать"
+        return "Medium priority — recommended for implementation"
     else:
-        return "Низкий приоритет — можно отложить"
+        return "Low priority — can be deferred"

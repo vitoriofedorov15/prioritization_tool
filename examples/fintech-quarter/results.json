@@ -5,63 +5,63 @@
     "results": {
       "Document precheck": {
         "score": 97.5,
-        "comment": "Высокий приоритет — реализовать в первую очередь"
+        "comment": "High priority — implement first"
       },
       "Verification status tracker": {
         "score": 100.0,
-        "comment": "Высокий приоритет — реализовать в первую очередь"
+        "comment": "High priority — implement first"
       },
       "Manual review triage": {
         "score": 94.7,
-        "comment": "Высокий приоритет — реализовать в первую очередь"
+        "comment": "High priority — implement first"
       },
       "Duplicate payment guard": {
         "score": 85.3,
-        "comment": "Высокий приоритет — реализовать в первую очередь"
+        "comment": "High priority — implement first"
       },
       "Retry failed top-ups": {
         "score": 88.1,
-        "comment": "Высокий приоритет — реализовать в первую очередь"
+        "comment": "High priority — implement first"
       },
       "Guided first transfer": {
         "score": 84.0,
-        "comment": "Высокий приоритет — реализовать в первую очередь"
+        "comment": "High priority — implement first"
       },
       "Sanctions review queue": {
         "score": 72.9,
-        "comment": "Средний приоритет — желательно реализовать"
+        "comment": "Medium priority — recommended for implementation"
       },
       "Address form autofill": {
         "score": 79.9,
-        "comment": "Средний приоритет — желательно реализовать"
+        "comment": "Medium priority — recommended for implementation"
       },
       "Support routing": {
         "score": 85.4,
-        "comment": "Высокий приоритет — реализовать в первую очередь"
+        "comment": "High priority — implement first"
       },
       "Payment error messages": {
         "score": 95.9,
-        "comment": "Высокий приоритет — реализовать в первую очередь"
+        "comment": "High priority — implement first"
       },
       "Referral prompt": {
         "score": 73.2,
-        "comment": "Средний приоритет — желательно реализовать"
+        "comment": "Medium priority — recommended for implementation"
       },
       "Profile themes": {
         "score": 54.3,
-        "comment": "Средний приоритет — желательно реализовать"
+        "comment": "Medium priority — recommended for implementation"
       }
     },
     "conflicts": [
       {
         "alternative": "Referral prompt",
         "type": "hard",
-        "description": "Жёсткий конфликт: одни стейкхолдеры считают 'Referral prompt' обязательным (Must), другие — ненужным (Won't)"
+        "description": "Stakeholders marked 'Referral prompt' as both Must and Won't."
       },
       {
         "alternative": "Profile themes",
         "type": "hard",
-        "description": "Жёсткий конфликт: одни стейкхолдеры считают 'Profile themes' обязательным (Must), другие — ненужным (Won't)"
+        "description": "Stakeholders marked 'Profile themes' as both Must and Won't."
       }
     ]
   },
@@ -71,63 +71,63 @@
     "results": {
       "Document precheck": {
         "score": 100.0,
-        "comment": "Высокий приоритет — реализовать в первую очередь"
+        "comment": "High priority — implement first"
       },
       "Verification status tracker": {
         "score": 98.6,
-        "comment": "Высокий приоритет — реализовать в первую очередь"
+        "comment": "High priority — implement first"
       },
       "Manual review triage": {
         "score": 99.7,
-        "comment": "Высокий приоритет — реализовать в первую очередь"
+        "comment": "High priority — implement first"
       },
       "Duplicate payment guard": {
         "score": 94.6,
-        "comment": "Высокий приоритет — реализовать в первую очередь"
+        "comment": "High priority — implement first"
       },
       "Retry failed top-ups": {
         "score": 85.8,
-        "comment": "Высокий приоритет — реализовать в первую очередь"
+        "comment": "High priority — implement first"
       },
       "Guided first transfer": {
         "score": 81.6,
-        "comment": "Высокий приоритет — реализовать в первую очередь"
+        "comment": "High priority — implement first"
       },
       "Sanctions review queue": {
         "score": 85.6,
-        "comment": "Высокий приоритет — реализовать в первую очередь"
+        "comment": "High priority — implement first"
       },
       "Address form autofill": {
         "score": 77.3,
-        "comment": "Средний приоритет — желательно реализовать"
+        "comment": "Medium priority — recommended for implementation"
       },
       "Support routing": {
         "score": 85.6,
-        "comment": "Высокий приоритет — реализовать в первую очередь"
+        "comment": "High priority — implement first"
       },
       "Payment error messages": {
         "score": 94.3,
-        "comment": "Высокий приоритет — реализовать в первую очередь"
+        "comment": "High priority — implement first"
       },
       "Referral prompt": {
         "score": 67.1,
-        "comment": "Средний приоритет — желательно реализовать"
+        "comment": "Medium priority — recommended for implementation"
       },
       "Profile themes": {
         "score": 53.5,
-        "comment": "Средний приоритет — желательно реализовать"
+        "comment": "Medium priority — recommended for implementation"
       }
     },
     "conflicts": [
       {
         "alternative": "Referral prompt",
         "type": "hard",
-        "description": "Жёсткий конфликт: одни стейкхолдеры считают 'Referral prompt' обязательным (Must), другие — ненужным (Won't)"
+        "description": "Stakeholders marked 'Referral prompt' as both Must and Won't."
       },
       {
         "alternative": "Profile themes",
         "type": "hard",
-        "description": "Жёсткий конфликт: одни стейкхолдеры считают 'Profile themes' обязательным (Must), другие — ненужным (Won't)"
+        "description": "Stakeholders marked 'Profile themes' as both Must and Won't."
       }
     ]
   },
@@ -137,51 +137,51 @@
     "results": {
       "Document precheck": {
         "score": 76.6,
-        "comment": "Высокий приоритет (реализовать в первую очередь)"
+        "comment": "High priority (implement first)"
       },
       "Verification status tracker": {
         "score": 70.1,
-        "comment": "Высокий приоритет (реализовать в первую очередь)"
+        "comment": "High priority (implement first)"
       },
       "Manual review triage": {
         "score": 78.2,
-        "comment": "Высокий приоритет (реализовать в первую очередь)"
+        "comment": "High priority (implement first)"
       },
       "Duplicate payment guard": {
         "score": 69.7,
-        "comment": "Высокий приоритет (реализовать в первую очередь)"
+        "comment": "High priority (implement first)"
       },
       "Retry failed top-ups": {
         "score": 57.7,
-        "comment": "Средний приоритет (возможна реализация при наличии ресурсов)"
+        "comment": "Medium priority (implement if resources allow)"
       },
       "Guided first transfer": {
         "score": 48.3,
-        "comment": "Средний приоритет (возможна реализация при наличии ресурсов)"
+        "comment": "Medium priority (implement if resources allow)"
       },
       "Sanctions review queue": {
         "score": 58.6,
-        "comment": "Средний приоритет (возможна реализация при наличии ресурсов)"
+        "comment": "Medium priority (implement if resources allow)"
       },
       "Address form autofill": {
         "score": 39.0,
-        "comment": "Низкий приоритет (может быть отложен)"
+        "comment": "Low priority (can be deferred)"
       },
       "Support routing": {
         "score": 55.4,
-        "comment": "Средний приоритет (возможна реализация при наличии ресурсов)"
+        "comment": "Medium priority (implement if resources allow)"
       },
       "Payment error messages": {
         "score": 61.0,
-        "comment": "Средний приоритет (возможна реализация при наличии ресурсов)"
+        "comment": "Medium priority (implement if resources allow)"
       },
       "Referral prompt": {
         "score": 31.6,
-        "comment": "Низкий приоритет (может быть отложен)"
+        "comment": "Low priority (can be deferred)"
       },
       "Profile themes": {
         "score": 16.2,
-        "comment": "Низкий приоритет (может быть отложен)"
+        "comment": "Low priority (can be deferred)"
       }
     },
     "conflicts": []

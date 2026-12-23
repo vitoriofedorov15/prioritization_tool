@@ -1,0 +1,83 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "tfidf": {
+    "threshold": 0.29,
+    "dev": {
+      "tp": 3,
+      "fp": 2,
+      "fn": 2,
+      "precision": 0.6,
+      "recall": 0.6,
+      "f1": 0.6,
+      "errors": [
+        "O02/P02 (related, 0.336)",
+        "P03/O03 (duplicate, 0.149)",
+        "P03/R03 (related, 0.392)",
+        "P04/O04 (duplicate, 0.236)"
+      ]
+    },
+    "test": {
+      "tp": 1,
+      "fp": 2,
+      "fn": 4,
+      "precision": 0.3333333333333333,
+      "recall": 0.2,
+      "f1": 0.25,
+      "errors": [
+        "P06/O06 (duplicate, 0.000)",
+        "R07/O07 (duplicate, 0.000)",
+        "O08/R08 (related, 0.353)",
+        "R09/P09 (duplicate, 0.168)",
+        "R09/O09 (related, 0.463)",
+        "P10/O10 (duplicate, 0.178)"
+      ]
+    },
+    "test_labels": {
+      "duplicate": 5,
+      "related": 10,
+      "unrelated": 90
+    }
+  },
+  "minilm": {
+    "threshold": 0.55,
+    "dev": {
+      "tp": 5,
+      "fp": 5,
+      "fn": 0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666,
+      "errors": [
+        "O02/P02 (related, 0.740)",
+        "R02/P02 (related, 0.741)",
+        "P03/R03 (related, 0.759)",
+        "R05/P05 (related, 0.631)",
+        "O05/P05 (related, 0.631)"
+      ]
+    },
+    "test": {
+      "tp": 2,
+      "fp": 5,
+      "fn": 3,
+      "precision": 0.2857142857142857,
+      "recall": 0.4,
+      "f1": 0.3333333333333333,
+      "errors": [
+        "P06/O06 (duplicate, 0.417)",
+        "P06/R06 (related, 0.569)",
+        "R07/O07 (duplicate, 0.332)",
+        "R07/P07 (related, 0.647)",
+        "R09/P09 (duplicate, 0.542)",
+        "R09/O09 (related, 0.821)",
+        "P09/O09 (related, 0.561)",
+        "P10/R10 (related, 0.553)"
+      ]
+    },
+    "test_labels": {
+      "duplicate": 5,
+      "related": 10,
+      "unrelated": 90
+    }
+  }
+}

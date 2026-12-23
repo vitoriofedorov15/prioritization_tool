@@ -1,7 +1,7 @@
-import pandas as pd
+from prioritization_tool.logic.csv_input import read_csv
 import re
 
-# Разрешенные комбинации категорий (в алфавитном порядке)
+# Allowed category combinations (in alphabetical order)
 VALID_COMBINATIONS = {
     ("M",), ("S",), ("C",), ("W",),
     ("C", "S"),
@@ -13,7 +13,7 @@ CATEGORY_ORDER = ["M", "S", "C", "W"]
 
 def parse_score_string(score_str):
     """
-    Преобразует строку вида "60% M, 40% S" в словарь {"M": 0.6, "S": 0.4}
+    Convert a string such as "60% M, 40% S" to a dictionary {"M": 0.6, "S": 0.4}
     """
     score_str = score_str.strip('"').strip()
     parts = score_str.split(',')
@@ -23,47 +23,47 @@ def parse_score_string(score_str):
     for part in parts:
         match = re.match(r'\s*(\d+)%\s*([MSCW])', part.strip())
         if not match:
-            raise ValueError(f"Неверный формат оценки: '{part.strip()}'")
+            raise ValueError(f"Invalid rating format: '{part.strip()}'")
         percent, label = match.groups()
         value = int(percent) / 100
         score_dict[label] = score_dict.get(label, 0.0) + value
         total += value
 
-    # Проверка суммы процентов
+    # Check percentages
     if abs(total - 1.0) > 0.01:
-        raise ValueError(f"Сумма процентов должна быть 100%, а не {total * 100:.1f}%")
+        raise ValueError(f"Percentages must add up to 100%, received {total * 100:.1f}%")
 
-    # Проверка допустимых сочетаний
+    # Validate combinations
     keys = tuple(sorted(score_dict.keys()))
     if keys not in VALID_COMBINATIONS:
-        raise ValueError(f"Недопустимое сочетание категорий: {list(score_dict.keys())}. "
-                         f"Допустимы только пары: M/S, S/C, C/W, а также одиночные M, S, C, W.")
+        raise ValueError(f"Invalid category combination: {list(score_dict.keys())}. "
+                         f"Allowed pairs: M/S, S/C, C/W, or individual categories M, S, C, W.")
 
     return score_dict
 
 
 def load_requirements(filepath):
     """
-    Загружает и валидирует CSV с требованиями.
-    Возвращает структуру вида: {альтернатива -> критерий -> стейкхолдер -> {"M": ..., "S": ...}}
+    Load and validate CSV containing requirements.
+    Returns a mapping of: {alternative -> criterion -> stakeholder -> {"M": ..., "S": ...}}
     """
-    df = pd.read_csv(filepath)
-    required_cols = {"Альтернатива", "Критерий", "Стейкхолдер", "Оценка"}
+    df = read_csv(filepath)
+    required_cols = {"Alternative", "Criterion", "Stakeholder", "Rating"}
     if not required_cols.issubset(df.columns):
-        raise ValueError(f"Файл должен содержать столбцы: {', '.join(required_cols)}")
+        raise ValueError(f"File must contain columns: {', '.join(required_cols)}")
 
     data = {}
 
     for _, row in df.iterrows():
-        alt = row["Альтернатива"]
-        crit = row["Критерий"]
-        stakeholder = row["Стейкхолдер"]
-        score_str = row["Оценка"]
+        alt = row["Alternative"]
+        crit = row["Criterion"]
+        stakeholder = row["Stakeholder"]
+        score_str = row["Rating"]
 
         try:
             parsed_score = parse_score_string(score_str)
         except ValueError as e:
-            raise ValueError(f"Ошибка в строке с альтернативой '{alt}', критерием '{crit}', стейкхолдером '{stakeholder}': {e}")
+            raise ValueError(f"Invalid row for alternative '{alt}', criterion '{crit}', stakeholder '{stakeholder}': {e}")
 
         data.setdefault(alt, {}).setdefault(crit, {})[stakeholder] = parsed_score
 
@@ -72,16 +72,16 @@ def load_requirements(filepath):
 
 def load_weights(filepath):
     """
-    Загружает веса стейкхолдеров из CSV: {S1: 1.0, S2: 1.5, ...}
+    Load stakeholder weights from CSV: {S1: 1.0, S2: 1.5, ...}
     """
-    df = pd.read_csv(filepath)
-    if not {"Стейкхолдер", "Вес"}.issubset(df.columns):
-        raise ValueError("Файл с весами должен содержать столбцы: Стейкхолдер, Вес")
+    df = read_csv(filepath)
+    if not {"Stakeholder", "Weight"}.issubset(df.columns):
+        raise ValueError("Weights file must contain columns: Stakeholder, Weight")
 
     weights = {}
     for _, row in df.iterrows():
-        stakeholder = row["Стейкхолдер"]
-        weight = float(row["Вес"])
+        stakeholder = row["Stakeholder"]
+        weight = float(row["Weight"])
         weights[stakeholder] = weight
 
     return weights

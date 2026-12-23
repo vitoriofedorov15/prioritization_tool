@@ -17,7 +17,7 @@ class UnicodePDF(FPDF):
 
 
 def clean_text(text, max_length=300):
-    """Очистка текста для корректного отображения в PDF"""
+    """Clean text for display in PDF"""
     if not text:
         return ""
     replacements = {
@@ -31,7 +31,7 @@ def clean_text(text, max_length=300):
 
 
 def safe_multicell(pdf, text, width=100, cell_height=5):
-    """Безопасный вывод текста с переносами"""
+    """Wrap text safely"""
     wrapped_lines = textwrap.wrap(clean_text(text), width=width,
                                   break_long_words=True, break_on_hyphens=True)
     if not wrapped_lines:
@@ -40,18 +40,18 @@ def safe_multicell(pdf, text, width=100, cell_height=5):
         try:
             pdf.multi_cell(0, cell_height, line)
         except Exception as e:
-            print(f"Ошибка при выводе текста: '{line}' → {e}")
+            print(f"Text rendering error: '{line}' → {e}")
 
 
 
 def generate_bar_chart(results, output_path, title):
     names = list(results.keys())
-    # Извлекаем только значения score из вложенных словарей
+    # Extract values only score from nested dictionaries
     scores = [r['score'] if isinstance(r, dict) else r for r in results.values()]
 
     plt.figure(figsize=(10, 5))
     bars = plt.bar(names, scores, color='#4e79a7')
-    plt.ylabel("Значение")
+    plt.ylabel("Value")
     plt.title(title)
     plt.xticks(rotation=30, ha='right')
 
@@ -66,11 +66,11 @@ def generate_bar_chart(results, output_path, title):
 
 
 def classify(results):
-    """Универсальная классификация для обоих типов"""
+    """Shared classification for both types"""
     if not results:
         return [], [], []
 
-    # Проверяем тип первого элемента
+    # Check the first item type
     is_type1 = isinstance(next(iter(results.values())), dict)
 
     if is_type1:
@@ -88,7 +88,7 @@ def classify(results):
 
 
 def write_section(pdf, title, items):
-    """Обновленная функция для вывода секций"""
+    """Render sections"""
     pdf.set_font("DejaVu", "B", 12)
     pdf.set_text_color(0, 0, 128)
     safe_multicell(pdf, title, width=90, cell_height=7)
@@ -98,35 +98,35 @@ def write_section(pdf, title, items):
     pdf.set_text_color(0, 0, 0)
 
     for name, data in items:
-        line = f"• {name} — Приоритет: {data['score']:.4f}"
+        line = f"• {name} — Priority: {data['score']:.4f}"
         safe_multicell(pdf, line, width=90)
         pdf.ln(2)
     pdf.ln(4)
 
 
 def generate_single_report(results, method_name, filename):
-    """Генерация отчета для одного метода (поддержка Type-1 и Type-2)"""
+    """Generate a single-method report (support Type-1 and Type-2)"""
 
-    # Приводим к единому виду: всегда словарь {альтернатива: {'score': число, 'comment': текст}}
+    # Standardize the format: always a dictionary {alternative: {'score': number, 'comment': text}}
     if not isinstance(next(iter(results.values())), dict):
         results = {k: {'score': v, 'comment': ''} for k, v in results.items()}
 
     chart_path = f"output/charts/ahp_{method_name.lower().replace(' ', '_')}.png"
     generate_bar_chart(results, chart_path, f"Fuzzy AHP {method_name}")
 
-    # Классификация по приоритету
+    # Classify priorities
     high, med, low = classify(results)
 
     pdf = UnicodePDF()
     pdf.add_page()
     pdf.set_auto_page_break(auto=True, margin=15)
 
-    # Заголовок
+    # Heading
     pdf.set_font("DejaVu", "B", 14)
-    safe_multicell(pdf, f"Отчет Fuzzy AHP ({method_name})", width=100, cell_height=8)
+    safe_multicell(pdf, f"Report Fuzzy AHP ({method_name})", width=100, cell_height=8)
     pdf.ln(10)
 
-    # Вставляем диаграмму
+    # Insert chart
     try:
         if pdf.h - pdf.y > 100:
             pdf.image(chart_path, x=10, y=pdf.get_y(), w=180)
@@ -136,27 +136,27 @@ def generate_single_report(results, method_name, filename):
             pdf.image(chart_path, x=10, y=20, w=180)
             pdf.ln(110)
     except Exception as e:
-        safe_multicell(pdf, f"[Ошибка загрузки диаграммы: {str(e)}]")
+        safe_multicell(pdf, f"[Chart loading error: {str(e)}]")
         pdf.ln(10)
 
-    # Секции с результатами
-    write_section(pdf, "Высокий приоритет (≥ 0.6):", high)
-    write_section(pdf, "Средний приоритет (0.4-0.6):", med)
-    write_section(pdf, "Низкий приоритет (< 0.4):", low)
+    # Result sections
+    write_section(pdf, "High priority (≥ 0.6):", high)
+    write_section(pdf, "Medium priority (0.4-0.6):", med)
+    write_section(pdf, "Low priority (< 0.4):", low)
 
-    # Таблица итогов
+    # Summary table
     pdf.ln(5)
     pdf.set_font("DejaVu", "B", 12)
-    pdf.cell(0, 10, "Итоговые приоритеты:", ln=True)
+    pdf.cell(0, 10, "Final priorities:", ln=True)
     pdf.ln(5)
 
     from fpdf import FPDF
-    # Строим простую таблицу
-    col_widths = [100, 30, 60]  # Альтернатива / Приоритет / Комментарий
+    # Build a simple table
+    col_widths = [100, 30, 60]  # Alternative / Priority / Comment
     pdf.set_font("DejaVu", "", 11)
-    pdf.cell(col_widths[0], 8, "Альтернатива", border=1)
-    pdf.cell(col_widths[1], 8, "Приоритет", border=1)
-    pdf.cell(col_widths[2], 8, "Комментарий", border=1)
+    pdf.cell(col_widths[0], 8, "Alternative", border=1)
+    pdf.cell(col_widths[1], 8, "Priority", border=1)
+    pdf.cell(col_widths[2], 8, "Comment", border=1)
     pdf.ln()
 
     for alt, data in results.items():
@@ -165,38 +165,38 @@ def generate_single_report(results, method_name, filename):
         pdf.cell(col_widths[2], 8, data['comment'], border=1)
         pdf.ln()
 
-    # Сохраняем PDF
+    # Save PDF
     os.makedirs(os.path.dirname(filename), exist_ok=True)
     pdf.output(filename)
 
 
 
 def generate_combined_report(results_type1, results_type2, filename="output/fuzzy_ahp_report.pdf"):
-    """Переименованная основная функция (бывшая generate_report)"""
-    # Генерация графиков
+    """Main report function (formerly generate_report)"""
+    # Generate charts
     chart_type1 = "output/charts/ahp_type1.png"
     chart_type2 = "output/charts/ahp_type2.png"
 
-    generate_bar_chart(results_type1, chart_type1, "Fuzzy AHP Type-1 (Приоритеты альтернатив)")
-    generate_bar_chart(results_type2, chart_type2, "Fuzzy AHP Type-2 (Веса критериев)")
+    generate_bar_chart(results_type1, chart_type1, "Fuzzy AHP Type-1 (Alternative priorities)")
+    generate_bar_chart(results_type2, chart_type2, "Fuzzy AHP Type-2 (Criterion weights)")
 
-    # Классификация результатов
+    # Classify results
     high_t1, med_t1, low_t1 = classify(results_type1)
     high_t2, med_t2, low_t2 = classify(results_type2)
 
-    # Создание PDF
+    # Create PDF
     pdf = UnicodePDF()
     pdf.add_page()
     pdf.set_auto_page_break(auto=True, margin=15)
 
-    # Заголовок отчета
+    # Report title
     pdf.set_font("DejaVu", "B", 14)
-    safe_multicell(pdf, "Комбинированный отчет Fuzzy AHP", width=100, cell_height=8)
+    safe_multicell(pdf, "Combined report Fuzzy AHP", width=100, cell_height=8)
     pdf.ln(10)
 
-    # Раздел Type-1
+    # Section Type-1
     pdf.set_font("DejaVu", "B", 12)
-    safe_multicell(pdf, "Fuzzy AHP Type-1 (Приоритеты альтернатив)", width=100)
+    safe_multicell(pdf, "Fuzzy AHP Type-1 (Alternative priorities)", width=100)
     pdf.ln(2)
 
     try:
@@ -208,17 +208,17 @@ def generate_combined_report(results_type1, results_type2, filename="output/fuzz
             pdf.image(chart_type1, x=10, y=20, w=180)
             pdf.ln(110)
     except Exception as e:
-        safe_multicell(pdf, f"[Ошибка загрузки диаграммы: {str(e)}]")
+        safe_multicell(pdf, f"[Chart loading error: {str(e)}]")
         pdf.ln(10)
 
-    write_section(pdf, "Высокий приоритет (≥ 0.6):", high_t1)
-    write_section(pdf, "Средний приоритет (0.4-0.6):", med_t1)
-    write_section(pdf, "Низкий приоритет (< 0.4):", low_t1)
+    write_section(pdf, "High priority (≥ 0.6):", high_t1)
+    write_section(pdf, "Medium priority (0.4-0.6):", med_t1)
+    write_section(pdf, "Low priority (< 0.4):", low_t1)
 
-    # Раздел Type-2
+    # Section Type-2
     pdf.add_page()
     pdf.set_font("DejaVu", "B", 12)
-    safe_multicell(pdf, "Fuzzy AHP Type-2 (Веса критериев)", width=100)
+    safe_multicell(pdf, "Fuzzy AHP Type-2 (Criterion weights)", width=100)
     pdf.ln(2)
 
     try:
@@ -230,12 +230,12 @@ def generate_combined_report(results_type1, results_type2, filename="output/fuzz
             pdf.image(chart_type2, x=10, y=20, w=180)
             pdf.ln(110)
     except Exception as e:
-        safe_multicell(pdf, f"[Ошибка загрузки диаграммы: {str(e)}]")
+        safe_multicell(pdf, f"[Chart loading error: {str(e)}]")
         pdf.ln(10)
 
-    write_section(pdf, "Ключевые критерии (≥ 0.6):", high_t2)
-    write_section(pdf, "Средние критерии (0.4-0.6):", med_t2)
-    write_section(pdf, "Второстепенные критерии (< 0.4):", low_t2)
+    write_section(pdf, "Key criteria (≥ 0.6):", high_t2)
+    write_section(pdf, "Mid-tier criteria (0.4-0.6):", med_t2)
+    write_section(pdf, "Secondary criteria (< 0.4):", low_t2)
 
     os.makedirs(os.path.dirname(filename), exist_ok=True)
     pdf.output(filename)

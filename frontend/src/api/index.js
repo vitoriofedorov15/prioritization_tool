@@ -39,20 +39,46 @@ export async function streamChat(sessionId, message, history, onChunk, onDone) {
     body: JSON.stringify({ session_id: sessionId, message, history }),
   })
 
+  if (!response.ok || !response.body) throw new Error('Chat request failed')
   const reader = response.body.getReader()
   const decoder = new TextDecoder()
-
-  while (true) {
-    const { done, value } = await reader.read()
-    if (done) break
-    const text = decoder.decode(value)
-    for (const line of text.split('\n')) {
-      if (!line.startsWith('data: ')) continue
-      try {
-        const parsed = JSON.parse(line.slice(6))
-        if (parsed.chunk) onChunk(parsed.chunk)
-        if (parsed.done) onDone()
-      } catch {}
+  let pending = ''
+  let failed = false
+  try {
+    while (true) {
+      const { done, value } = await reader.read()
+      pending += decoder.decode(value, { stream: !done })
+      const lines = pending.split('\n')
+      pending = done ? '' : lines.pop()
+      for (const line of lines) {
+        if (!line.startsWith('data:')) continue
+        const event = JSON.parse(line.slice(5))
+        if (event.error) failed = true
+        if (event.chunk) onChunk(event.chunk)
+        if (event.done) {
+          onDone(failed)
+          return
+        }
+      }
+      if (done) throw new Error('Incomplete chat stream')
     }
+  } finally {
+    await reader.cancel()
   }
+}
+
+export async function intakeExample() {
+  return (await api.get('/requirements/example')).data
+}
+
+export async function intakeRequest(action, payload, signal) {
+  return (await api.post('/requirements/' + action, payload, { signal })).data
+}
+
+export async function examplesForMethod(method, signal) {
+  return (await api.get('/examples/' + method, { signal })).data
+}
+
+export async function simulateWeights(sessionId, stakeholder, share, signal) {
+  return (await api.post('/scenario/moscow', { session_id: sessionId, stakeholder, share }, { signal })).data
 }

@@ -57,8 +57,8 @@ def generate_bar_chart(results, output_path="output/topsis_chart.png"):
 
     plt.figure(figsize=(10, 5))
     bars = plt.bar(names, scores, color='#2ecc71')
-    plt.ylabel("Итоговый приоритет (%)")
-    plt.title("Результаты приоритизации (TOPSIS)")
+    plt.ylabel("Final priority (%)")
+    plt.title("Prioritization results (TOPSIS)")
     plt.xticks(rotation=30, ha='right')
     plt.tight_layout()
 
@@ -84,21 +84,21 @@ def generate_topsis_report(results, filename="output/topsis_report.pdf"):
     pdf.add_page()
 
     pdf.set_font("DejaVu", "B", 14)
-    pdf.multi_cell(0, 10, "Отчет по приоритизации требований (метод TOPSIS)", align='C')
+    pdf.multi_cell(0, 10, "Requirements prioritization report (method TOPSIS)", align='C')
     pdf.ln(10)
 
     pdf.set_font("DejaVu", "", 10)
-    pdf.multi_cell(0, 8, "Итоговая диаграмма:")
+    pdf.multi_cell(0, 8, "Summary chart:")
     try:
         pdf.image(chart_path, x=10, y=pdf.get_y(), w=190)
         pdf.ln(100 if len(results) <= 20 else 120)
     except Exception as e:
-        pdf.multi_cell(0, 8, f"[Ошибка диаграммы: {str(e)}]", ln=True)
+        pdf.multi_cell(0, 8, f"[Chart error: {str(e)}]", ln=True)
         pdf.ln(10)
 
-    write_section(pdf, "🔺 Высокий приоритет (реализовать в первую очередь):", high)
-    write_section(pdf, "🟡 Средний приоритет (возможна реализация при наличии ресурсов):", medium)
-    write_section(pdf, "🔻 Низкий приоритет (может быть отложен):", low)
+    write_section(pdf, "🔺 High priority (implement first):", high)
+    write_section(pdf, "🟡 Medium priority (implement if resources allow):", medium)
+    write_section(pdf, "🔻 Low priority (can be deferred):", low)
 
     os.makedirs(os.path.dirname(filename), exist_ok=True)
     pdf.output(filename)

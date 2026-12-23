@@ -47,7 +47,7 @@ async def upload_files(
     await save(alternatives_file, "alternatives_file")
 
     if not saved:
-        raise HTTPException(status_code=400, detail="Не загружено ни одного файла")
+        raise HTTPException(status_code=400, detail="No files uploaded")
 
     existing = get_session(sid)["files"]
     existing.update(saved)

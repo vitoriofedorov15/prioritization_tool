@@ -5,4 +5,4 @@ pandas
 numpy
 fpdf
 python-dotenv
-certifi
+httpx

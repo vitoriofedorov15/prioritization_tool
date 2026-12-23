@@ -1,4 +1,4 @@
-import pandas as pd
+from prioritization_tool.logic.csv_input import read_csv
 from collections import defaultdict
 
 
@@ -7,25 +7,25 @@ def parse_ifs(value):
         value = value.strip().replace("(", "").replace(")", "")
         parts = value.split(",")
         if len(parts) != 3:
-            raise ValueError(f"Ожидается 3 значения, получено {len(parts)}: {value}")
+            raise ValueError(f"Expected 3 values, received {len(parts)}: {value}")
         mu, nu, pi = map(float, parts)
         return mu, nu, pi
     except Exception as e:
-        raise ValueError(f"Неверный формат IFS-числа: {value} — {str(e)}")
+        raise ValueError(f"Invalid format IFS-numbers: {value} — {str(e)}")
 
 
 def process_intuitionistic_delphi_csv(filepath):
-    df = pd.read_csv(filepath)
-    required_cols = {"Альтернатива", "Эксперт", "Вес эксперта"}
+    df = read_csv(filepath)
+    required_cols = {"Alternative", "Expert", "Expert Weight"}
     if not required_cols.issubset(df.columns):
-        raise ValueError("CSV должен содержать колонки: Альтернатива, Эксперт, критерии, Вес эксперта")
+        raise ValueError("CSV must contain the columns: Alternative, Expert, criteria, Expert Weight")
 
-    criteria = [col for col in df.columns if col not in {"Альтернатива", "Эксперт", "Вес эксперта"}]
+    criteria = [col for col in df.columns if col not in {"Alternative", "Expert", "Expert Weight"}]
     results = defaultdict(lambda: defaultdict(list))
 
     for _, row in df.iterrows():
-        alt = row["Альтернатива"]
-        weight = float(row["Вес эксперта"])
+        alt = row["Alternative"]
+        weight = float(row["Expert Weight"])
 
         for crit in criteria:
             mu, nu, pi = parse_ifs(str(row[crit]))

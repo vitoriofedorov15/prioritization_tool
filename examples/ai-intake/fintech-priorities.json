@@ -1,0 +1,89 @@
+{
+  "weights": { "Product": 0.45, "Operations": 0.35, "Risk": 0.20 },
+  "sources": [
+    {
+      "source_id": "O01",
+      "stakeholder_role": "Operations",
+      "title": "Verification status tracker",
+      "text": "Let customers track the progress of their ID review in the app so they do not have to call support.",
+      "ratings": { "Product": "M", "Operations": "M", "Risk": "S" }
+    },
+    {
+      "source_id": "R01",
+      "stakeholder_role": "Risk",
+      "title": "Document precheck",
+      "text": "Check the readability of an ID photo before the customer submits it for verification.",
+      "ratings": { "Product": "M", "Operations": "S", "Risk": "M" }
+    },
+    {
+      "source_id": "O02",
+      "stakeholder_role": "Operations",
+      "title": "Manual review triage",
+      "text": "Sort the manual verification queue by the time remaining before each review deadline.",
+      "ratings": { "Product": "S", "Operations": "M", "Risk": "M" }
+    },
+    {
+      "source_id": "R02",
+      "stakeholder_role": "Risk",
+      "title": "Duplicate payment guard",
+      "text": "Prevent a second debit when a customer submits the same payment twice after a network timeout.",
+      "ratings": { "Product": "S", "Operations": "S", "Risk": "M" }
+    },
+    {
+      "source_id": "P01",
+      "stakeholder_role": "Product",
+      "title": "Retry failed top-ups",
+      "text": "Let customers retry a failed card top-up from the failure screen without entering the amount again.",
+      "ratings": { "Product": "M", "Operations": "S", "Risk": "C" }
+    },
+    {
+      "source_id": "P02",
+      "stakeholder_role": "Product",
+      "title": "Guided first transfer",
+      "text": "Guide new customers through their first bank transfer with a step-by-step checklist.",
+      "ratings": { "Product": "M", "Operations": "C", "Risk": "C" }
+    },
+    {
+      "source_id": "R03",
+      "stakeholder_role": "Risk",
+      "title": "Sanctions review queue",
+      "text": "Route potential sanctions matches to a dedicated analyst queue before payment release.",
+      "ratings": { "Product": "C", "Operations": "S", "Risk": "M" }
+    },
+    {
+      "source_id": "P03",
+      "stakeholder_role": "Product",
+      "title": "Address form autofill",
+      "text": "Pre-fill the delivery address from the verified customer profile when ordering a card.",
+      "ratings": { "Product": "S", "Operations": "C", "Risk": "C" }
+    },
+    {
+      "source_id": "O03",
+      "stakeholder_role": "Operations",
+      "title": "Support routing",
+      "text": "Route support tickets about delayed transfers to the payments team based on the selected issue type.",
+      "ratings": { "Product": "C", "Operations": "M", "Risk": "S" }
+    },
+    {
+      "source_id": "O04",
+      "stakeholder_role": "Operations",
+      "title": "Payment error messages",
+      "text": "Show an actionable error message when a transfer fails because the recipient account number is invalid.",
+      "ratings": { "Product": "S", "Operations": "M", "Risk": "S" }
+    },
+    {
+      "source_id": "P04",
+      "stakeholder_role": "Product",
+      "title": "Referral prompt",
+      "text": "Offer a referral invitation after the customer completes their first successful transfer.",
+      "ratings": { "Product": "S", "Operations": "C", "Risk": "W" }
+    },
+    {
+      "source_id": "R04",
+      "stakeholder_role": "Risk",
+      "title": "Profile themes",
+      "text": "Limit custom profile themes to the profile screen so that payment confirmation screens keep their standard appearance.",
+      "ratings": { "Product": "C", "Operations": "W", "Risk": "C" }
+    }
+  ]
+}

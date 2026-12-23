@@ -1,62 +1,53 @@
-import {
-  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Cell, ResponsiveContainer,
-} from 'recharts'
+import { useState } from 'react'
+import { formatScore, ranking, scoreScale } from '../pages/scores'
+import ScoreBar from './ScoreBar'
 
-function getColor(score) {
-  if (score >= 70) return '#22C55E'
-  if (score >= 40) return '#F59E0B'
-  return '#EF4444'
-}
+const label = name => name.replace(/^R-[a-f0-9]{12} · /, '')
 
-const CustomTooltip = ({ active, payload }) => {
-  if (!active || !payload?.length) return null
-  const { alt, score, comment } = payload[0].payload
-  return (
-    <div className="bg-white border border-slate-200 rounded-lg shadow-lg p-3 text-xs max-w-[220px]">
-      <p className="font-semibold text-slate-800 mb-1">{alt}</p>
-      <p className="text-slate-500">Score: <span className="font-bold text-slate-800">{score?.toFixed(1)}</span></p>
-      {comment && <p className="text-slate-400 mt-1 leading-snug">{comment}</p>}
+export default function ResultsChart({ results, method, comparisons = [], limit }) {
+  const [picked, setPicked] = useState(null)
+  const [expanded, setExpanded] = useState(false)
+  const rows = ranking(results)
+  if (!rows.length) return <p className="text-sm text-slate-500">No results.</p>
+  const visible = limit && !expanded ? rows.slice(0, limit) : rows
+  const selected = visible.find(item => item.name === picked) || visible[0]
+  const max = scoreScale(method, rows)
+  const comparison = comparisons.map(session => ({
+    ...session, row: ranking(session.results).find(item => item.name === selected.name),
+  })).filter(s => s.row)
+
+  return <div className="score-list">
+    <div className="score-line score-header" aria-hidden="true">
+      <span>#</span><span>{method === 'fuzzy_ahp_type2' ? 'Criterion' : 'Requirement'}</span>
+      <span>{method === 'fuzzy_ahp_type1' ? 'Relative to leader' : 'Scale · 0–' + max}</span>
+      <span className="text-right">Score</span>
     </div>
-  )
-}
-
-export default function ResultsChart({ results }) {
-  const data = Object.entries(results || {})
-    .map(([alt, d]) => ({ alt, score: d.score, comment: d.comment }))
-    .sort((a, b) => b.score - a.score)
-
-  if (!data.length) return null
-
-  const barHeight = Math.max(260, data.length * 44)
-
-  return (
-    <ResponsiveContainer width="100%" height={barHeight}>
-      <BarChart
-        layout="vertical"
-        data={data}
-        margin={{ top: 4, right: 30, bottom: 4, left: 0 }}
-      >
-        <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#f1f5f9" />
-        <XAxis
-          type="number"
-          domain={[0, 100]}
-          tick={{ fontSize: 11, fill: '#94a3b8' }}
-          tickLine={false}
-        />
-        <YAxis
-          type="category"
-          dataKey="alt"
-          width={160}
-          tick={{ fontSize: 12, fill: '#475569' }}
-          tickLine={false}
-        />
-        <Tooltip content={<CustomTooltip />} cursor={{ fill: '#f8fafc' }} />
-        <Bar dataKey="score" radius={[0, 6, 6, 0]} maxBarSize={28}>
-          {data.map((entry) => (
-            <Cell key={entry.alt} fill={getColor(entry.score)} />
-          ))}
-        </Bar>
-      </BarChart>
-    </ResponsiveContainer>
-  )
+    {visible.map(({name, rank, score}) =>
+      <button key={name} type="button" className="score-line hover:bg-slate-50"
+        aria-pressed={name === selected.name} onClick={() => setPicked(name)}>
+        <span className="text-xs font-mono text-slate-500">{rank}</span>
+        <span className="break-words">{label(name)}</span>
+        <ScoreBar value={score} maximum={max} />
+        <span className="text-right">{formatScore(method, score)}</span>
+      </button>)}
+    {limit && rows.length > limit && <button className="text-xs font-medium text-blue-700 mt-3 hover:underline"
+      aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+      {expanded ? 'Show top ' + limit : 'Show all ' + rows.length + ' requirements'}
+    </button>}
+    <dl className="score-caption" aria-live="polite">
+      <div><dt>Selected item</dt><dd>{label(selected.name)}</dd></div>
+      {comparison.length > 1 ? comparison.map((s, i) => {
+        const shift = comparison[0].row.rank - s.row.rank
+        return <div key={s.session_id}>
+          <dt>{s.method_name}</dt>
+          <dd>#{s.row.rank} · {formatScore(s.method, s.row.score)} points
+            {shift !== 0 && <span className="ml-2 text-xs font-semibold text-slate-800"
+              aria-label={Math.abs(shift) + (shift > 0 ? ' places higher' : ' places lower') + ' than the first listed analysis'}>
+              {shift > 0 ? '↑' : '↓'} {Math.abs(shift)}
+            </span>}
+          </dd>
+        </div>
+      }) : <div><dt>Interpretation</dt><dd>{selected.comment || 'Rank ' + selected.rank}</dd></div>}
+    </dl>
+  </div>
 }

@@ -5,7 +5,10 @@ const AppContext = createContext(null)
 export function AppProvider({ children }) {
   const [completedSessions, setCompletedSessions] = useState([])
 
+  const [selectedId, setSelectedId] = useState(null)
+
   const addSession = (session) => {
+    setSelectedId(session.session_id)
     setCompletedSessions((prev) => {
       const exists = prev.find((s) => s.session_id === session.session_id)
       if (exists) {
@@ -16,7 +19,7 @@ export function AppProvider({ children }) {
   }
 
   return (
-    <AppContext.Provider value={{ completedSessions, addSession }}>
+    <AppContext.Provider value={{ completedSessions, addSession, selectedId, setSelectedId }}>
       {children}
     </AppContext.Provider>
   )

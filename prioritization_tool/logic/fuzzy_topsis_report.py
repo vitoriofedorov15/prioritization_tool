@@ -56,7 +56,7 @@ def generate_bar_chart(results, output_path, title):
 
     plt.figure(figsize=(10, 5))
     bars = plt.bar(names, scores)
-    plt.ylabel("Индекс приоритета")
+    plt.ylabel("Priority index")
     plt.title(title)
     plt.xticks(rotation=30, ha='right')
     plt.tight_layout()
@@ -87,19 +87,19 @@ def generate_single_report(results, method_name, filename):
     pdf.add_page()
 
     pdf.set_font("DejaVu", "B", 14)
-    pdf.multi_cell(0, 10, f"Отчет по приоритизации требований ({method_name})", align='C')
+    pdf.multi_cell(0, 10, f"Requirements prioritization report ({method_name})", align='C')
     pdf.ln(10)
 
     try:
         pdf.image(chart_path, x=10, y=pdf.get_y(), w=190)
         pdf.ln(110 if len(results) <= 20 else 130)
     except:
-        pdf.multi_cell(0, 6, f"[Диаграмма {method_name} недоступна]")
+        pdf.multi_cell(0, 6, f"[Chart {method_name} unavailable]")
         pdf.ln(10)
 
-    write_section(pdf, "Высокий приоритет:", high)
-    write_section(pdf, "Средний приоритет:", med)
-    write_section(pdf, "Низкий приоритет:", low)
+    write_section(pdf, "High priority:", high)
+    write_section(pdf, "Medium priority:", med)
+    write_section(pdf, "Low priority:", low)
 
     os.makedirs(os.path.dirname(filename), exist_ok=True)
     pdf.output(filename)
@@ -125,11 +125,11 @@ def generate_combined_report(fuzzy_results, ifs_results, filename="output/fuzzy_
     pdf.add_page()
 
     pdf.set_font("DejaVu", "B", 14)
-    pdf.multi_cell(0, 10, "Отчет по приоритизации требований (Fuzzy TOPSIS)", align='C')
+    pdf.multi_cell(0, 10, "Requirements prioritization report (Fuzzy TOPSIS)", align='C')
     pdf.ln(10)
 
     pdf.set_font("DejaVu", "B", 12)
-    pdf.multi_cell(0, 8, "Метод Fuzzy TOPSIS Type-1")
+    pdf.multi_cell(0, 8, "Method Fuzzy TOPSIS Type-1")
     pdf.set_font("DejaVu", "", 10)
     pdf.ln(2)
 
@@ -137,16 +137,16 @@ def generate_combined_report(fuzzy_results, ifs_results, filename="output/fuzzy_
         pdf.image(chart_fuzzy, x=10, y=pdf.get_y(), w=190)
         pdf.ln(110 if len(fuzzy_results) <= 20 else 130)
     except:
-        pdf.multi_cell(0, 6, "[Диаграмма Fuzzy TOPSIS Type-1 недоступна]")
+        pdf.multi_cell(0, 6, "[Chart Fuzzy TOPSIS Type-1 unavailable]")
         pdf.ln(10)
 
-    write_section(pdf, "Высокий приоритет:", fuzzy_high)
-    write_section(pdf, "Средний приоритет:", fuzzy_med)
-    write_section(pdf, "Низкий приоритет:", fuzzy_low)
+    write_section(pdf, "High priority:", fuzzy_high)
+    write_section(pdf, "Medium priority:", fuzzy_med)
+    write_section(pdf, "Low priority:", fuzzy_low)
 
     pdf.add_page()
     pdf.set_font("DejaVu", "B", 12)
-    pdf.multi_cell(0, 8, "Метод Intuitionistic Fuzzy TOPSIS")
+    pdf.multi_cell(0, 8, "Method Intuitionistic Fuzzy TOPSIS")
     pdf.set_font("DejaVu", "", 10)
     pdf.ln(2)
 
@@ -154,12 +154,12 @@ def generate_combined_report(fuzzy_results, ifs_results, filename="output/fuzzy_
         pdf.image(chart_ifs, x=10, y=pdf.get_y(), w=190)
         pdf.ln(110 if len(ifs_results) <= 20 else 130)
     except:
-        pdf.multi_cell(0, 6, "[Диаграмма Intuitionistic TOPSIS недоступна]")
+        pdf.multi_cell(0, 6, "[Chart Intuitionistic TOPSIS unavailable]")
         pdf.ln(10)
 
-    write_section(pdf, "Высокий приоритет:", ifs_high)
-    write_section(pdf, "Средний приоритет:", ifs_med)
-    write_section(pdf, "Низкий приоритет:", ifs_low)
+    write_section(pdf, "High priority:", ifs_high)
+    write_section(pdf, "Medium priority:", ifs_med)
+    write_section(pdf, "Low priority:", ifs_low)
 
     os.makedirs(os.path.dirname(filename), exist_ok=True)
     pdf.output(filename)

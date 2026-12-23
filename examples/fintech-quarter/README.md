@@ -29,7 +29,7 @@ The two methods use the same named options but different representations:
 
 For MoSCoW, each stakeholder assesses three equally represented criteria: **Role value** (that role's corresponding benefit score), **Delivery ease**, and **Shared benefit** (the mean of the three benefit scores). Scores are converted to the category scale by `round(0.3 × rating, 1)` and encoded as a mixture of adjacent categories: W=0, C=1, S=2, M=3. For example, 2.7 becomes `70% M, 30% S`. Feasibility and shared benefit judgments are common across roles; role-value judgments differ. This is an illustrative elicitation model, rather than real survey evidence.
 
-The Russian CSV headers are intentional: they match the existing parsers. Option and criterion names remain English. The application weights stakeholders, not criteria, in MoSCoW; the sensitivity scenario changes **Risk stakeholder influence**.
+All example CSVs use English column headers. The parsers also accept the original Russian headers for older files. The application weights stakeholders, not criteria, in MoSCoW; the sensitivity scenario changes **Risk stakeholder influence**.
 
 ## Actual results
 
@@ -50,7 +50,7 @@ Compare **ranks**, rather than interpreting a MoSCoW score of 100 as better perf
 
 ## Reproduce
 
-Follow the [root quick start](../../README.md#quick-start). On the home page click **Run fintech demo →**. It submits the checked-in files through `/api/upload` and `/api/analyze/{method}` and opens a populated dashboard.
+Follow the [root quick start](../../README.md#quick-start). In **Methods**, click **Run fintech demo**. It submits the checked-in files through `/api/upload` and `/api/analyze/{method}` and opens **Dashboard** with the baseline selected. Switch to the risk-first or TOPSIS result to compare the same 12 features.
 
 Alternatively, from the root with backend development dependencies installed:
 

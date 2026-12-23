@@ -1,31 +1,31 @@
-import pandas as pd
+from prioritization_tool.logic.csv_input import read_csv
 import numpy as np
 from typing import Dict, Tuple, Union
 
 def parse_ifs_scale(scale_path: str) -> Dict[str, Tuple[float, float, float]]:
-    df = pd.read_csv(scale_path)
+    df = read_csv(scale_path)
     scale_dict = {}
     for _, row in df.iterrows():
-        label = row["Оценка эксперта"].strip()
-        mu = float(row["Степень принадлежности"])
-        nu = float(row["Степень непринадлежности"])
-        pi = float(row["Степень неопределённости"])
+        label = row["Expert Rating"].strip()
+        mu = float(row["Membership Degree"])
+        nu = float(row["Non-membership Degree"])
+        pi = float(row["Hesitancy Degree"])
         scale_dict[label] = (mu, nu, pi)
     return scale_dict
 
 def calculate_ifs_topsis(input_path: str, scale_path: str) -> Dict[str, Dict[str, Union[float, str]]]:
-    df = pd.read_csv(input_path)
+    df = read_csv(input_path)
     scale = parse_ifs_scale(scale_path)
 
     matrix = []
     alt_names = []
     for _, row in df.iterrows():
-        alt_names.append(row["Альтернатива"])
+        alt_names.append(row["Alternative"])
         row_vals = []
         for col in df.columns[1:]:
             val = str(row[col]).strip()
             if val not in scale:
-                raise ValueError(f"Недопустимое значение '{val}' в столбце '{col}'")
+                raise ValueError(f"Invalid value '{val}' in column '{col}'")
             row_vals.append(scale[val])
         matrix.append(row_vals)
 
@@ -49,11 +49,11 @@ def calculate_ifs_topsis(input_path: str, scale_path: str) -> Dict[str, Dict[str
 
     def interpret(c):
         if c >= 0.7:
-            return "Высокий приоритет"
+            return "High priority"
         elif c >= 0.4:
-            return "Средний приоритет"
+            return "Medium priority"
         else:
-            return "Низкий приоритет"
+            return "Low priority"
 
     return {
         alt: {"score": round(float(ci), 4), "comment": interpret(ci)}

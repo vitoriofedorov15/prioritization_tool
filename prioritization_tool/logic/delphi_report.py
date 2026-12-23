@@ -36,7 +36,7 @@ def safe_multicell(pdf, line, width=100, cell_height=5):
         try:
             pdf.multi_cell(0, cell_height, l)
         except Exception as e:
-            print(f"Ошибка при выводе строки: '{l}' → {e}")
+            print(f"Row rendering error: '{l}' → {e}")
 
 def write_section(pdf, title, items):
     pdf.set_font("DejaVu", "B", 12)
@@ -51,7 +51,7 @@ def write_section(pdf, title, items):
     pdf.set_text_color(0, 0, 0)
 
     for alt, data in items:
-        line = f"• {alt} — коэффициент уверенности: {data['confidence_index']}"
+        line = f"• {alt} — confidence index: {data['confidence_index']}"
         safe_multicell(pdf, line, width=90)
         pdf.ln(2)
     pdf.ln(4)
@@ -62,7 +62,7 @@ def generate_bar_chart(results, output_path, title):
 
     plt.figure(figsize=(10, 5))
     bars = plt.bar(names, scores)
-    plt.ylabel("Коэффициент уверенности")
+    plt.ylabel("Confidence index")
     plt.title(title)
     plt.xticks(rotation=30, ha='right')
     plt.tight_layout()
@@ -93,7 +93,7 @@ def generate_single_report(results, method_name, filename):
     pdf.set_auto_page_break(auto=True, margin=15)
 
     pdf.set_font("DejaVu", "B", 14)
-    safe_multicell(pdf, f"Отчет по приоритизации требований ({method_name})", width=100, cell_height=8)
+    safe_multicell(pdf, f"Requirements prioritization report ({method_name})", width=100, cell_height=8)
     pdf.ln(10)
 
     try:
@@ -105,12 +105,12 @@ def generate_single_report(results, method_name, filename):
             pdf.image(chart_path, x=10, y=20, w=180)
             pdf.ln(110)
     except Exception as e:
-        safe_multicell(pdf, "[Диаграмма недоступна]")
+        safe_multicell(pdf, "[Chart unavailable]")
         pdf.ln(10)
 
-    write_section(pdf, "Высокий приоритет:", high)
-    write_section(pdf, "Средний приоритет:", med)
-    write_section(pdf, "Низкий приоритет:", low)
+    write_section(pdf, "High priority:", high)
+    write_section(pdf, "Medium priority:", med)
+    write_section(pdf, "Low priority:", low)
 
     os.makedirs(os.path.dirname(filename), exist_ok=True)
     pdf.output(filename)
@@ -130,11 +130,11 @@ def generate_combined_report(results_type2, results_ifs, filename="output/fuzzy_
     pdf.set_auto_page_break(auto=True, margin=15)
 
     pdf.set_font("DejaVu", "B", 14)
-    safe_multicell(pdf, "Отчет по приоритизации требований (Fuzzy Delphi)", width=100, cell_height=8)
+    safe_multicell(pdf, "Requirements prioritization report (Fuzzy Delphi)", width=100, cell_height=8)
     pdf.ln(10)
 
     pdf.set_font("DejaVu", "B", 12)
-    safe_multicell(pdf, "Метод Fuzzy Delphi Type-2", width=100)
+    safe_multicell(pdf, "Method Fuzzy Delphi Type-2", width=100)
     pdf.set_font("DejaVu", "", 9)
     pdf.ln(2)
 
@@ -147,16 +147,16 @@ def generate_combined_report(results_type2, results_ifs, filename="output/fuzzy_
             pdf.image(chart_type2, x=10, y=20, w=180)
             pdf.ln(110)
     except Exception as e:
-        safe_multicell(pdf, "[Диаграмма недоступна]")
+        safe_multicell(pdf, "[Chart unavailable]")
         pdf.ln(10)
 
-    write_section(pdf, "Высокий приоритет:", high_t2)
-    write_section(pdf, "Средний приоритет:", med_t2)
-    write_section(pdf, "Низкий приоритет:", low_t2)
+    write_section(pdf, "High priority:", high_t2)
+    write_section(pdf, "Medium priority:", med_t2)
+    write_section(pdf, "Low priority:", low_t2)
 
     pdf.add_page()
     pdf.set_font("DejaVu", "B", 12)
-    safe_multicell(pdf, "Метод Delphi Intuitionistic", width=100)
+    safe_multicell(pdf, "Method Delphi Intuitionistic", width=100)
     pdf.set_font("DejaVu", "", 9)
     pdf.ln(2)
 
@@ -169,12 +169,12 @@ def generate_combined_report(results_type2, results_ifs, filename="output/fuzzy_
             pdf.image(chart_ifs, x=10, y=20, w=180)
             pdf.ln(110)
     except Exception as e:
-        safe_multicell(pdf, "[Диаграмма недоступна]")
+        safe_multicell(pdf, "[Chart unavailable]")
         pdf.ln(10)
 
-    write_section(pdf, "Высокий приоритет:", high_ifs)
-    write_section(pdf, "Средний приоритет:", med_ifs)
-    write_section(pdf, "Низкий приоритет:", low_ifs)
+    write_section(pdf, "High priority:", high_ifs)
+    write_section(pdf, "Medium priority:", med_ifs)
+    write_section(pdf, "Low priority:", low_ifs)
 
     os.makedirs(os.path.dirname(filename), exist_ok=True)
     pdf.output(filename)

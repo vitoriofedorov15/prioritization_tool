@@ -60,8 +60,8 @@ def generate_bar_chart(results, output_path="output/kano_chart.png"):
 
     plt.figure(figsize=(10, 5))
     bars = plt.bar(names, scores, color='#3498db')
-    plt.ylabel("Значимость (%)")
-    plt.title("Итоговая приоритизация требований (Kano)", fontsize=14)
+    plt.ylabel("Importance (%)")
+    plt.title("Final requirement ranking (Kano)", fontsize=14)
     plt.xticks(rotation=30, ha='right')
     plt.tight_layout()
 
@@ -78,7 +78,7 @@ def generate_kano_report(results, filename="output/kano_report.pdf"):
     chart_path = "output/kano_chart.png"
     generate_bar_chart(results, chart_path)
 
-    # Сортировка по score
+    # Sort by score
     sorted_items = sorted(results.items(), key=lambda x: -x[1]["score"])
     high = [(k, v) for k, v in sorted_items if v["score"] >= 80]
     medium = [(k, v) for k, v in sorted_items if 50 <= v["score"] < 80]
@@ -87,25 +87,25 @@ def generate_kano_report(results, filename="output/kano_report.pdf"):
     pdf = UnicodePDF()
     pdf.add_page()
 
-    # Заголовок
+    # Heading
     pdf.set_font("DejaVu", "B", 14)
-    pdf.multi_cell(0, 10, "Отчет по приоритизации требований (модель Кано)", align='C')
+    pdf.multi_cell(0, 10, "Requirements prioritization report (Kano model)", align='C')
     pdf.ln(10)
 
-    # Диаграмма
+    # Chart
     pdf.set_font("DejaVu", "", 10)
-    pdf.multi_cell(0, 8, "Итоговая диаграмма:")
+    pdf.multi_cell(0, 8, "Summary chart:")
     try:
         pdf.image(chart_path, x=10, y=pdf.get_y(), w=190)
         pdf.ln(100 if len(results) <= 20 else 120)
     except Exception as e:
-        pdf.multi_cell(0, 8, f"[Ошибка загрузки диаграммы: {str(e)}]", ln=True)
+        pdf.multi_cell(0, 8, f"[Chart loading error: {str(e)}]", ln=True)
         pdf.ln(10)
 
-    # Секции приоритетов
-    write_section(pdf, "🔺 Высокий приоритет (реализовать в первую очередь):", high)
-    write_section(pdf, "🟡 Средний приоритет (реализовать при наличии ресурсов):", medium)
-    write_section(pdf, "🔻 Низкий приоритет (можно отложить):", low)
+    # Priority groups
+    write_section(pdf, "🔺 High priority (implement first):", high)
+    write_section(pdf, "🟡 Medium priority (implement if resources allow):", medium)
+    write_section(pdf, "🔻 Low priority (can be deferred):", low)
 
     os.makedirs(os.path.dirname(filename), exist_ok=True)
     pdf.output(filename)
