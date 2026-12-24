@@ -1,5 +1,9 @@
 # Requirements Prioritization Tool
 
+[**Open the interactive demo**](https://vitoriofedorov15.github.io/prioritization_tool/) · No sign-in or API key required.
+
+Choose **Risk first** to see how stakeholder weights change the ranking. Open **AI Intake** to review seven drafts from five synthetic messages, adjust the similarity threshold and merge or split requests. The two examples run independently in the browser. The demo uses a recorded Gemini extraction and precomputed MiniLM similarities. Run the full app locally to analyse your own inputs.
+
 Which onboarding feature should ship first? In a [synthetic fintech case](examples/fintech-quarter/README.md), the verification status tracker leads with Product at 45%, Operations at 35% and Risk at 20%. Switch the weights to 20%, 20% and 60% and document precheck takes the lead. The same 12 features and assessments support both decisions.
 
 This Python, FastAPI and React application started as a research project on ranking requirements under uncertainty. It connects stakeholder feedback to traceable decisions.
@@ -12,6 +16,10 @@ This Python, FastAPI and React application started as a research project on rank
 | Explain | Select a requirement to compare its rank across methods. Gemini can summarize scores, explain disagreements and answer follow-up questions. |
 
 [Full English report](docs/research/requirements-prioritization.en.md) · [Original English PDF](docs/research/requirements-prioritization.en.pdf) · [Research notes](docs/research/README.md) · [Evaluation and examples](examples/ai-intake/README.md)
+
+### Build the interactive demo
+
+Run `npm ci` and `npm run build:demo` in `frontend/`. Serve `frontend/dist/pages/` as a static site. The checked-in similarity table is sufficient for the build. After changing the verification fixture, regenerate the table from the repository root with `python -m scripts.prepare_demo` using the local encoder. Run `node --test tests/*.test.js` in `frontend/` to check the review example and both ranking presets against the saved results.
 
 ## Using the workspace
 

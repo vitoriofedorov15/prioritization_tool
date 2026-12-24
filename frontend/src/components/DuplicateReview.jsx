@@ -28,7 +28,7 @@ export function useDuplicateReview(rows, threshold, separate) {
   return { ...matches, comparing, offline:result?.offline, total:active.length }
 }
 
-export function DuplicateReview({ matches, threshold, setThreshold, merge, keep, reset, separated }) {
+export function DuplicateReview({ matches, threshold, setThreshold, merge, keep, reset, separated, sample = false }) {
   const { groups, byId, comparing, offline, total } = matches
   const [choice, setChoice] = useState(null)
   const group = groups[0]
@@ -49,7 +49,7 @@ export function DuplicateReview({ matches, threshold, setThreshold, merge, keep,
       </label>
     </div>
     <p className="text-xs leading-5 text-slate-600 mt-2">
-      {offline ? 'MiniLM unavailable. Using word overlap only.' : 'Matches use local MiniLM similarity and shared wording.'}
+      {!sample && (offline ? 'MiniLM unavailable. Using word overlap only.' : 'Matches use local MiniLM similarity and shared wording.')}
       {' '}Raise the threshold for fewer suggestions. Check different actions, limits and opposing rules separately.
     </p>
     {!comparing && group && <div className="mt-4 border-t pt-4">
@@ -76,7 +76,7 @@ export function DuplicateReview({ matches, threshold, setThreshold, merge, keep,
         <button className="btn-primary" onClick={()=>merge(target,group)}>Merge {group.length} into one</button>
         <button className="btn-secondary" onClick={()=>keep(group)}>Keep separate</button>
       </div>
-      <p className="text-xs mt-2 text-slate-600">Keeps all source quotes. Approve and rate the combined requirement once. You can split it again.</p>
+      <p className="text-xs mt-2 text-slate-600">Keeps all source quotes. {!sample && 'Approve and rate the combined requirement once. '}You can split it again.</p>
     </div>}
     {separated && <button className="mt-3 text-blue-700 text-sm hover:underline" onClick={reset}>Recheck drafts kept separate</button>}
   </section>
